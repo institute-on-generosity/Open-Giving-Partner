@@ -54,7 +54,7 @@ export async function createReflection(
   });
   const transcript = messages
     .map((m) => {
-      const who = m.role === "user" ? "person" : "guidegpt";
+      const who = m.role === "user" ? "person" : "advisor";
       return `<${who}>\n${m.content}\n</${who}>`;
     })
     .join("\n");
