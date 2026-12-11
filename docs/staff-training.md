@@ -1,6 +1,6 @@
-# GuideGPT: staff training session
+# Open Philanthropy Advisor: staff training session
 
-A hands-on session, about 75 minutes, for the IoG staff who will look after GuideGPT. By the end, each person has done every routine task once, on their own laptop, with the fellow watching rather than driving. The [staff guide](staff-guide.md) is the reference for each step.
+A hands-on session, about 75 minutes, for the IoG staff who will look after Open Philanthropy Advisor. By the end, each person has done every routine task once, on their own laptop, with the fellow watching rather than driving. The [staff guide](staff-guide.md) is the reference for each step.
 
 ## Before the session
 

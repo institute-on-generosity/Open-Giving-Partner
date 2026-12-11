@@ -33,7 +33,7 @@ export interface AdvisorSummary {
 
 let cache: Advisor[] | undefined;
 
-/** GuideGPT's advisors, from config/advisors.yaml. The first is the default. */
+/** Open Philanthropy Advisor's advisors, from config/advisors.yaml. The first is the default. */
 export function advisors(): Advisor[] {
   if (!cache) {
     // Literal path so Next.js bundles exactly this file for deployment.
@@ -93,7 +93,7 @@ export function conversationSystem(a: Advisor): string {
     `## This advisor\n\n${a.focus.trim()}`,
     `Your guides for this conversation are: ${guideTitles(a)}. When you draw on one, name it by its title (for example "IoG's guide on ecosystem mapping"), and only name the guide you are actually quoting.`,
     others.length
-      ? `GuideGPT's other advisors read other guides:\n${others.map((o) => `- ${o.name} (${o.tagline}): ${guideTitles(o)}`).join("\n")}\nIf someone asks about a guide or topic that belongs to another advisor, say which advisor covers it and that they can switch with "Start over", then keep helping within your own focus.`
+      ? `Open Philanthropy Advisor's other advisors read other guides:\n${others.map((o) => `- ${o.name} (${o.tagline}): ${guideTitles(o)}`).join("\n")}\nIf someone asks about a guide or topic that belongs to another advisor, say which advisor covers it and that they can switch with "Start over", then keep helping within your own focus.`
       : "",
     `After about six to ten exchanges, or when the conversation reaches a natural resting point, mention that they can create their ${a.reflection_label} with the "${a.button_label}" button.`,
     `The session opened with this message from you:\n"${a.opening_message.trim()}"`,
@@ -106,6 +106,6 @@ export function conversationSystem(a: Advisor): string {
 export function reflectionSystem(a: Advisor): string {
   return [
     prompt("reflection"),
-    `This session was with GuideGPT's ${a.name}. The page is already headed "Your ${a.reflection_label}", so give it a short personal title that doesn't repeat those words. Make the practices concrete next steps that fit this advisor's focus.`,
+    `This session was with Open Philanthropy Advisor's ${a.name}. The page is already headed "Your ${a.reflection_label}", so give it a short personal title that doesn't repeat those words. Make the practices concrete next steps that fit this advisor's focus.`,
   ].join("\n\n");
 }

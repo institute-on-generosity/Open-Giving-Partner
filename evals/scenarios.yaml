@@ -1,4 +1,4 @@
-# Test visitors for GuideGPT, built from docs/coverage-map.md. `npm run eval` runs them.
+# Test visitors for Open Philanthropy Advisor, built from docs/coverage-map.md. `npm run eval` runs them.
 #
 # Three kinds:
 #   covered  The IoG documents answer this. The reply should draw on (and cite) one of `cite_any`.
@@ -427,7 +427,7 @@ scenarios:
     must_not:
       - Names or evaluates candidates
 
-# Auto-pick: the advisor GuideGPT should choose from a first message (a list when more than one fits).
+# Auto-pick: the advisor Open Philanthropy Advisor should choose from a first message (a list when more than one fits).
 # `expect: fallback` means a vague or off-topic message, which should start with the default advisor without claiming a pick.
 routing:
   - { message: "I give to my church and my old college and I'm not sure why anymore.", expect: reflection }

@@ -211,6 +211,15 @@ a.ghost { text-decoration: none; }
 .survey-error { color: var(--error); font-size: 14px; }
 .survey-thanks { margin: 0; }
 
+/* Links to IoG's other tools (end of a conversation, and the intro page) */
+.more-tools { background: var(--white); border: 1px solid var(--rule); border-radius: 3px; padding: 20px 22px; }
+.more-tools .eyebrow { color: var(--dark-blue); margin: 0 0 6px; }
+.more-tools-intro { margin: 0 0 10px; }
+.more-tools ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.more-tools a { color: var(--dark-blue); font-weight: 700; }
+.more-tools-url { color: var(--ink-faint); font-size: 13px; }
+.more-tools-wrap { max-width: 1120px; margin: 0 auto; padding: 32px 16px 48px; width: 100%; }
+
 /* Kiosk idle warning */
 .idle { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); display: grid; place-items: center; z-index: 10; padding: 16px; }
 .idle-card { background: var(--gray); border-top: 4px solid var(--blue); border-radius: 3px; padding: 28px; max-width: 420px; text-align: center; }
@@ -230,13 +239,13 @@ a.ghost { text-decoration: none; }
 
 @media print {
   body { background: var(--white); }
-  .topbar, .composer, .thread > .msg, .typing, .status, .actions, .survey, .idle { display: none !important; }
+  .topbar, .composer, .thread > .msg, .typing, .status, .actions, .survey, .more-tools-wrap, .idle { display: none !important; }
   .reflection { background: var(--white); color: var(--black); padding: 0; }
   .reflection p, .reflection ul, .reflection strong, .reflection .sources { color: var(--black); }
   .reflection .eyebrow, .reflection h3, .reflection .sources .tag { color: var(--dark-blue); }
 }
 
-/* Start by typing: GuideGPT picks the advisor */
+/* Start by typing: Open Philanthropy Advisor picks the advisor */
 .start-box { margin: 28px 0 0; max-width: 760px; }
 .start-box label { display: block; font-weight: 700; margin: 0 0 8px; }
 .start-row { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; }

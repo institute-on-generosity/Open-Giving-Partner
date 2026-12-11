@@ -6,8 +6,8 @@ import "./globals.css";
 const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "GuideGPT · Institute on Generosity",
-  description: "A guided reflection on what makes your giving meaningful, grounded in IoG's research.",
+  title: "Open Philanthropy Advisor · Institute on Generosity",
+  description: "Think through your giving with a free AI advisor that uses the Institute on Generosity's Giving Guides.",
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#000000" };

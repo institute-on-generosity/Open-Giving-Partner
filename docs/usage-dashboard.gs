@@ -1,7 +1,7 @@
 /**
- * GuideGPT usage dashboard (Google Apps Script, bound to a Google Sheet).
+ * Open Philanthropy Advisor usage dashboard (Google Apps Script, bound to a Google Sheet).
  *
- * GuideGPT posts one anonymous event per row: a session started, a reflection or plan created, or
+ * Open Philanthropy Advisor posts one anonymous event per row: a session started, a reflection or plan created, or
  * a survey answer. No conversation text is ever sent. This script stores them in an "Events" tab
  * and builds a "Dashboard" tab with the project's success metrics.
  *
@@ -11,13 +11,13 @@
  *   3. Click Deploy → New deployment → type "Web app". Execute as: Me. Who has access: Anyone.
  *      Deploy, and copy the web app URL.
  *   4. In Vercel (project → Settings → Environment Variables), set FEEDBACK_WEBHOOK_URL to that URL,
- *      then redeploy GuideGPT.
+ *      then redeploy Open Philanthropy Advisor.
  * Keep the URL private: anyone who has it can add rows.
  */
 
 var EVENT_COLUMNS = ['at', 'type', 'mode', 'advisor', 'turns', 'seconds', 'rating', 'comment', 'model'];
 
-/** Receives one event from GuideGPT and appends it to the Events tab. */
+/** Receives one event from Open Philanthropy Advisor and appends it to the Events tab. */
 function doPost(e) {
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -65,7 +65,7 @@ function setupDashboard() {
   var positive = '(COUNTIFS(' + E + 'B:B,"survey",' + E + 'G:G,"insightful")+COUNTIFS(' + E + 'B:B,"survey",' + E + 'G:G,"useful"))';
 
   var rows = [
-    ['GuideGPT usage', '', 'Goal'],
+    ['Open Philanthropy Advisor usage', '', 'Goal'],
     ['Sessions started', '=' + started, ''],
     ['Sessions completed (reflection or plan created)', '=' + completed, 200],
     ['Completion rate', '=IFERROR(' + completed + '/' + started + ',0)', ''],

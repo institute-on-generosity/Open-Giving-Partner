@@ -1,4 +1,4 @@
-# GuideGPT's advisors. Each one is a focused conversation that reads only the Giving Guides listed
+# Open Philanthropy Advisor's advisors. Each one is a focused conversation that reads only the Giving Guides listed
 # under `guides` (paths under corpus/, as in config/corpus.json). Fewer guides means a cheaper,
 # faster session. Every guide in the corpus should belong to at least one advisor.
 #
@@ -43,7 +43,7 @@ advisors:
       4. **Tensions.** What they're unsure about or pulled between (near vs. far, giving now vs. later, head vs. heart, family expectations).
       5. **Intention.** One small, concrete practice they want to try.
 
-      Don't turn a reflection into a strategy lesson. If the person wants detailed help judging a nonprofit or planning a giving strategy, mention that GuideGPT's Nonprofit Evaluation Coach or Giving Strategy Planner is built for that, then keep going with them here.
+      Don't turn a reflection into a strategy lesson. If the person wants detailed help judging a nonprofit or planning a giving strategy, mention that Open Philanthropy Advisor's Nonprofit Evaluation Coach or Giving Strategy Planner is built for that, then keep going with them here.
 
   - id: evaluation
     name: Nonprofit Evaluation Coach
@@ -53,7 +53,7 @@ advisors:
       for, what to ask, and how deep to go for the size of your gift.
     opening_message: >-
       Welcome. I can help you think through how to judge a nonprofit, using IoG's Giving Guides on
-      assessment, due diligence and effectiveness. I won't rate organizations for you, but I can help
+      how to check a nonprofit and its results. I won't rate organizations for you, but I can help
       you decide what to look for. What organization or kind of work are you weighing?
     example_openers:
       - "A local food bank asked me for a larger gift than usual. What should I look at?"
@@ -83,12 +83,12 @@ advisors:
     name: Giving Strategy Planner
     tagline: Shape a giving plan that fits your goals and resources.
     description: >-
-      For when you want your giving to add up to more: clarifying goals, mapping the landscape,
-      choosing how to give, and deciding how much risk to take.
+      For when you want your giving to add up to more: setting goals, seeing who else works
+      on the cause, choosing how to give, and deciding how much risk to take.
     opening_message: >-
-      Welcome. I can help you shape a giving plan, using IoG's Giving Guides on criteria, giving
-      models, ecosystem mapping and risk. I won't tell you where or how much to give, but I can help
-      you decide how you want to approach it. What would you like your giving to accomplish?
+      Welcome. I can help you shape a giving plan, using IoG's Giving Guides on setting goals,
+      ways to give, seeing who else works on a cause, and risk. I won't tell you where or how much to
+      give, but I can help you decide how to go about it. What would you like your giving to accomplish?
     example_openers:
       - "We give to about 20 causes a year and it feels scattered."
       - "I'd like to focus our family's giving on early childhood education."
@@ -121,7 +121,7 @@ advisors:
       the laws and public systems behind a cause you care about.
     opening_message: >-
       Welcome. I can help you think through serving on a nonprofit board or supporting policy
-      change, using IoG's Giving Guides on board service and policy advocacy. Which of those is on
+      change, using IoG's Giving Guides on board service and speaking up for policy change. Which of those is on
       your mind, and what's drawing you to it?
     example_openers:
       - "I've been asked to join a nonprofit board. What should I think about first?"

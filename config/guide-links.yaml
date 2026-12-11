@@ -1,5 +1,5 @@
 # Links to the full text of each Giving Guide on IoG's website. When a guide has an address here,
-# GuideGPT shows "Read the full guide" under every passage it quotes from that guide. Leave a guide out
+# Open Philanthropy Advisor shows "Read the full guide" under every passage it quotes from that guide. Leave a guide out
 # (or commented) until IoG publishes it. Keys must match the guide titles exactly (from corpus/sources.yaml).
 # Changes take effect on the next deploy.
 

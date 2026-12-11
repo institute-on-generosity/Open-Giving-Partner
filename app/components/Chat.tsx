@@ -5,6 +5,7 @@ import { Fragment, createContext, useContext, useEffect, useRef, useState } from
 import { citedTags, type Citation } from "@/lib/citations";
 import type { AdvisorSummary } from "@/lib/advisors";
 import type { Reflection } from "@/lib/reflection";
+import MoreTools from "./MoreTools";
 
 type Message =
   | { role: "user"; content: string }
@@ -39,7 +40,7 @@ export default function Chat({ advisors, initialAdvisor, reflectionAfter, maxCha
   const [reflecting, setReflecting] = useState(false);
   const [reflectionError, setReflectionError] = useState<string | null>(null);
   const [countdown, setCountdown] = useState<number | null>(null);
-  // Set when GuideGPT chose the advisor from a first message (picked: false = it fell back to the default).
+  // Set when Open Philanthropy Advisor chose the advisor from a first message (picked: false = it fell back to the default).
   const [autoPick, setAutoPick] = useState<{ picked: boolean } | null>(null);
   const [routing, setRouting] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
@@ -226,7 +227,7 @@ export default function Chat({ advisors, initialAdvisor, reflectionAfter, maxCha
     setCountdown(null);
   }
 
-  /** From the intro: let GuideGPT pick the advisor for this first message, then send it. */
+  /** From the intro: let Open Philanthropy Advisor pick the advisor for this first message, then send it. */
   async function startWithMessage(text: string) {
     if (routing || !text.trim()) return;
     setRouting(true);
@@ -315,13 +316,13 @@ export default function Chat({ advisors, initialAdvisor, reflectionAfter, maxCha
       <div className="shell">
       <main className="thread" role="log" aria-live="polite" aria-labelledby="thread-title">
         <h1 id="thread-title" className="visually-hidden">
-          Conversation with GuideGPT&rsquo;s {advisor.name}
+          Conversation with the {advisor.name}
         </h1>
         {autoPick && (
           <div className="picked-note">
             <p>
               {autoPick.picked
-                ? <>GuideGPT picked the <strong>{advisor.name}</strong> for this.</>
+                ? <>OPA picked the <strong>{advisor.name}</strong> for this.</>
                 : <>Starting with the <strong>{advisor.name}</strong>.</>}{" "}
               {userTurns <= 1 && "Not the right fit? Ask a different advisor instead:"}
             </p>
@@ -343,7 +344,7 @@ export default function Chat({ advisors, initialAdvisor, reflectionAfter, maxCha
         <AssistantBubble content={advisor.opening} sources={[]} />
         {userTurns === 0 && !busy && advisor.examples.length > 0 && (
           <div className="openers">
-            <p className="openers-label">Not sure how to start? A phrase or a full sentence both work. Tap one to edit it first:</p>
+            <p className="openers-label">Not sure how to start? A few words or a full sentence both work. Tap one to edit it:</p>
             <ul>
               {advisor.examples.map((ex) => (
                 <li key={ex}>
@@ -377,7 +378,7 @@ export default function Chat({ advisors, initialAdvisor, reflectionAfter, maxCha
           ),
         )}
         {busy && messages[messages.length - 1]?.role === "user" && (
-          <div className="msg assistant typing" role="status" aria-label="GuideGPT is thinking">
+          <div className="msg assistant typing" role="status" aria-label="OPA is thinking">
             <span />
             <span />
             <span />
@@ -389,6 +390,10 @@ export default function Chat({ advisors, initialAdvisor, reflectionAfter, maxCha
           <>
             <ReflectionCard reflection={reflection} kiosk={!!kiosk} onFinish={clearAll} advisor={advisor} />
             <SurveyCard turns={userTurns} mode={mode} advisor={advisor.id} seconds={elapsedSeconds} />
+            <MoreTools
+              intro="Want to dig deeper? These free IoG tools can help you research where to give."
+              showUrls={!!kiosk}
+            />
           </>
         )}
         <div ref={endRef} />
@@ -430,7 +435,7 @@ export default function Chat({ advisors, initialAdvisor, reflectionAfter, maxCha
           </button>
         </form>
         <p className="fineprint">
-          An AI reflection tool, not a therapist or financial advisor. In crisis? Call or text 988 (US).
+          This is an AI tool, not a therapist or financial advisor. In crisis? Call or text 988 (US).
           {kiosk ? (
             " This screen clears itself after a few minutes without activity."
           ) : (
@@ -463,7 +468,7 @@ function Header({
       <div className="topbar-inner">
         <div className="brand">
           <img className="org" src="/iog-logo-white.svg" alt="Institute on Generosity" width={106} height={30} />
-          <span className="product">GuideGPT · {advisorName ?? "advisors for your giving"}</span>
+          <span className="product">Open Philanthropy Advisor · {advisorName ?? "advisors for your giving"}</span>
         </div>
         {onRestart && (
           <button className="ghost" onClick={onRestart}>
@@ -476,9 +481,9 @@ function Header({
 }
 
 const STEPS = [
-  ["Say what\u2019s on your mind", "GuideGPT picks the advisor whose Giving Guides fit, or you choose one. You can switch."],
-  ["Talk it through", "One question at a time. When an advisor draws on a Giving Guide, it quotes the passage so you can check."],
-  ["Keep the result", "End with a short written reflection or plan, in your own words."],
+  ["Say what\u2019s on your mind", "OPA picks the advisor whose Giving Guides fit best. Or you can choose one, and switch any time."],
+  ["Talk it through", "It asks one question at a time. When it uses a Giving Guide, it shows you the words it used, so you can check."],
+  ["Keep the result", "At the end, get a short written reflection or plan to keep."],
 ];
 
 function Intro({
@@ -502,11 +507,11 @@ function Intro({
       <Header />
       <section className="hero">
         <div className="hero-inner">
-          <span className="chip">GuideGPT</span>
+          <span className="chip">Open Philanthropy Advisor (OPA)</span>
           <h1>Think through your giving with IoG&rsquo;s Giving Guides</h1>
           <p className="lede">
-            Tell us what&rsquo;s on your mind about your giving. GuideGPT matches you with an advisor that draws only on
-            the Institute on Generosity&rsquo;s Giving Guides, and quotes the passage behind each idea.
+            Tell us what&rsquo;s on your mind about your giving. OPA matches you with an AI advisor. It uses only the
+            Institute on Generosity&rsquo;s Giving Guides, and shows you the passage behind each idea.
           </p>
           <form
             className="start-box"
@@ -538,8 +543,8 @@ function Intro({
             </div>
           </form>
           <p className="trust">
-            10&ndash;15 minutes &middot; Private: nothing is saved &middot; It asks questions and won&rsquo;t tell you where or
-            how much to give
+            10&ndash;15 minutes &middot; Private: nothing is saved &middot; It asks questions. It won&rsquo;t tell you where or
+            how much to give.
           </p>
           <p className="or-pick">Prefer to choose? Start with one of {advisors.length} advisors:</p>
           <ul className="advisors" id="advisors" aria-label="Choose an advisor">
@@ -573,7 +578,7 @@ function Intro({
                 findahelpline.com.
               </li>
               <li>
-                <Link href={kiosk ? "/about?from=kiosk" : "/about"}>About GuideGPT &amp; your privacy</Link>
+                <Link href={kiosk ? "/about?from=kiosk" : "/about"}>About OPA &amp; your privacy</Link>
               </li>
             </ul>
           </div>
@@ -590,6 +595,11 @@ function Intro({
           </ol>
         </div>
       </section>
+      {!kiosk && (
+        <div className="more-tools-wrap">
+          <MoreTools heading="More free tools from IoG" />
+        </div>
+      )}
     </div>
   );
 }
@@ -598,7 +608,7 @@ function AssistantBubble({ content, sources, streaming }: { content: string; sou
   const cited = streaming ? [] : citedTags(content).flatMap((t) => sources.find((s) => s.tag === t) ?? []);
   return (
     <div className="msg assistant">
-      <span className="visually-hidden">GuideGPT: </span>
+      <span className="visually-hidden">OPA: </span>
       <RichText text={content} sources={sources} />
       {cited.length > 0 && (
         <ol className="sources" aria-label="Sources">
@@ -702,7 +712,7 @@ function reflectionAsMarkdown(r: Reflection, advisor: AdvisorSummary): string {
     for (const g of p.guides) lines.push(`  - From IoG's ${g}`);
   }
   lines.push("", "## Questions to keep", "", ...r.questions_to_keep.map((q) => `- ${q}`), "");
-  lines.push(`_Created with GuideGPT's ${advisor.name}, Institute on Generosity, ${new Date(r.createdAt).toLocaleDateString()}._`);
+  lines.push(`_Created with Open Philanthropy Advisor's ${advisor.name}, Institute on Generosity, ${new Date(r.createdAt).toLocaleDateString()}._`);
   return lines.join("\n");
 }
 
@@ -833,7 +843,7 @@ function SurveyCard({
   if (status === "sent") {
     return (
       <section className="survey" aria-live="polite">
-        <p className="survey-thanks">Thank you. Your answer helps IoG improve GuideGPT.</p>
+        <p className="survey-thanks">Thank you. Your answer helps IoG make OPA better.</p>
       </section>
     );
   }
