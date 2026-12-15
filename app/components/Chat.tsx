@@ -5,7 +5,7 @@ import { Fragment, createContext, useContext, useEffect, useRef, useState } from
 import { citedTags, type Citation } from "@/lib/citations";
 import type { AdvisorSummary } from "@/lib/advisors";
 import type { Reflection } from "@/lib/reflection";
-import MoreTools from "./MoreTools";
+import MoreTools, { MORE_TOOLS } from "./MoreTools";
 
 type Message =
   | { role: "user"; content: string }
@@ -391,7 +391,8 @@ export default function Chat({ advisors, initialAdvisor, reflectionAfter, maxCha
             <ReflectionCard reflection={reflection} kiosk={!!kiosk} onFinish={clearAll} advisor={advisor} />
             <SurveyCard turns={userTurns} mode={mode} advisor={advisor.id} seconds={elapsedSeconds} />
             <MoreTools
-              intro="Want to dig deeper? These free IoG tools can help you research where to give."
+              intro={advisor.nextTools?.intro ?? "Want to dig deeper? These free IoG tools can help you research where to give."}
+              order={advisor.nextTools?.tools}
               showUrls={!!kiosk}
             />
           </>
@@ -680,10 +681,19 @@ function RichText({ text, sources = [] }: { text: string; sources?: Citation[] }
 }
 
 function Inline({ text, sources }: { text: string; sources: Citation[] }) {
-  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*?\*|\[S\d+(?:\s*,\s*S\d+)*\])/g);
+  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*?\*|\[S\d+(?:\s*,\s*S\d+)*\]|\b(?:GiveWiki|PhilanthroMap|DonorBrief)\b)/g);
   return (
     <>
       {parts.map((part, i) => {
+        const tool = MORE_TOOLS.find((t) => t.name === part);
+        if (tool) {
+          // IoG's own tools, named by the advisor (prompts/conversation.md), link to the tool itself.
+          return (
+            <a key={i} href={tool.url} target="_blank" rel="noreferrer">
+              {part}
+            </a>
+          );
+        }
         if (/^\*\*[^*]+\*\*$/.test(part)) return <strong key={i}>{part.slice(2, -2)}</strong>;
         if (/^\*[^*\s][^*]*\*$/.test(part)) return <em key={i}>{part.slice(1, -1)}</em>;
         const cite = part.match(/^\[(S\d+(?:\s*,\s*S\d+)*)\]$/);

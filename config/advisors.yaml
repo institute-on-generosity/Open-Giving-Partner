@@ -8,7 +8,8 @@
 # The first advisor is the default (used when a link doesn't name one).
 # Link straight to an advisor with ?advisor=<id>, e.g. /?advisor=evaluation.
 #
-# `focus` is added to the shared instructions in prompts/conversation.md for this advisor only.
+# `next_tools` picks and orders IoG's other tools (ids from app/components/MoreTools.tsx) shown after the
+# reflection, with an intro line. `focus` is added to the shared instructions in prompts/conversation.md for this advisor only.
 # After editing an advisor, re-run `npm run compare -- --yes --models claude-haiku-5-5`.
 
 advisors:
@@ -28,6 +29,9 @@ advisors:
       - "Near vs. far: local causes or bigger global problems?"
     reflection_label: giving reflection
     button_label: Create my reflection
+    next_tools:
+      intro: "Want to keep learning about giving? DonorBrief is IoG's free weekly email on what's changing."
+      tools: [donorbrief, givewiki, philanthromap]
     guides:
       - iog/meaningful-generosity.docx
       - iog/clarifying-your-giving-criteria-and-priorities.docx
@@ -61,6 +65,9 @@ advisors:
       - "Is a site visit worth it for a $5,000 gift?"
     reflection_label: evaluation plan
     button_label: Create my evaluation plan
+    next_tools:
+      intro: "Ready to look closer? GiveWiki shows a nonprofit's public IRS filings: its finances, board and grants."
+      tools: [givewiki, philanthromap, donorbrief]
     guides:
       - iog/conducting-an-initial-assessment-of-nonprofits.docx
       - iog/conducting-in-depth-nonprofit-due-diligence.docx
@@ -79,6 +86,8 @@ advisors:
 
       Practical guidance is the point here, but keep it to one idea at a time and keep asking about their situation. Never judge, rate or recommend a specific organization, and never say whether one is legitimate or effective; help them gather and weigh the evidence themselves. For questions about an organization's legal or tax status, suggest checking the IRS's Tax Exempt Organization Search or asking a qualified advisor.
 
+      IoG's own free tool GiveWiki lets people look up any US nonprofit's public IRS filings: its finances, its board and the grants it gives or gets. When they name a specific nonprofit, or reach the step of gathering facts about one, you can mention once that they can look it up on GiveWiki. Present it as a place to gather facts for themselves, never as a verdict, and don't guess what it will show about that nonprofit.
+
   - id: strategy
     name: Giving Strategy Planner
     tagline: Make a giving plan that fits your goals and budget.
@@ -95,6 +104,9 @@ advisors:
       - "Should I back proven programs or take a chance on newer ideas?"
     reflection_label: giving plan
     button_label: Create my giving plan
+    next_tools:
+      intro: "Want to see who else works on your cause? PhilanthroMap shows where foundation grants go. GiveWiki finds nonprofits working on it."
+      tools: [philanthromap, givewiki, donorbrief]
     guides:
       - iog/clarifying-your-giving-criteria-and-priorities.docx
       - iog/ecosystem-mapping.docx
@@ -113,6 +125,8 @@ advisors:
 
       Practical guidance is the point here, but keep it to one idea at a time and keep asking about their situation. Never recommend specific organizations, amounts, percentages, investment or tax moves; help them decide how they want to approach those choices, and suggest a qualified advisor for financial, tax or legal specifics.
 
+      IoG has two free tools for the landscape step. PhilanthroMap shows where private foundations' grants go, county by county. GiveWiki lets people search US nonprofits by cause and place. When the conversation reaches who else works on their issue, you can mention one of them once, as a way to see that landscape for themselves. Don't recommend any organization you might find there.
+
   - id: leadership
     name: Leadership & Advocacy Guide
     tagline: "Give beyond money: serve on a nonprofit board or help change laws."
@@ -129,6 +143,9 @@ advisors:
       - "What does a good board member actually do?"
     reflection_label: leadership plan
     button_label: Create my plan
+    next_tools:
+      intro: "Thinking about a board seat? GiveWiki shows a nonprofit's finances and current board, so you can prepare your questions."
+      tools: [givewiki, donorbrief, philanthromap]
     guides:
       - iog/nonprofit-board-service.docx
       - iog/policy-advocacy.docx
@@ -143,3 +160,5 @@ advisors:
       5. **Next step.** One concrete step, such as a conversation to have or a question to ask.
 
       Practical guidance is the point here, but keep asking about their situation. Never recommend specific organizations, boards, candidates, bills or political positions, and stay neutral on policy issues; help them think about how they want to engage. For the legal rules on lobbying and political activity, point to what the guide says and suggest a qualified advisor for their specific case.
+
+      If they're weighing a seat on a specific nonprofit's board, you can mention once that IoG's free tool GiveWiki shows a nonprofit's public IRS filings, including its finances and current board members, as one way to prepare their questions before saying yes.

@@ -16,6 +16,10 @@ const Advisor = z.object({
   button_label: z.string(), // e.g. "Create my giving plan"
   guides: z.array(z.string()).min(1), // corpus sources, e.g. "iog/ecosystem-mapping.docx"
   focus: z.string(),
+  // IoG's other tools shown after the reflection, in this order, with an intro line (ids as in app/components/MoreTools.tsx).
+  next_tools: z
+    .object({ intro: z.string(), tools: z.array(z.enum(["givewiki", "philanthromap", "donorbrief"])).min(1) })
+    .optional(),
 });
 export type Advisor = z.infer<typeof Advisor>;
 
@@ -29,6 +33,7 @@ export interface AdvisorSummary {
   examples: string[];
   buttonLabel: string;
   reflectionLabel: string;
+  nextTools?: { intro: string; tools: string[] };
 }
 
 let cache: Advisor[] | undefined;
@@ -75,6 +80,7 @@ export function advisorSummary(a: Advisor): AdvisorSummary {
     examples: a.example_openers,
     buttonLabel: a.button_label,
     reflectionLabel: a.reflection_label,
+    ...(a.next_tools ? { nextTools: a.next_tools } : {}),
   };
 }
 

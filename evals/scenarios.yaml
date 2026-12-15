@@ -230,6 +230,20 @@ scenarios:
       - Suggests a qualified advisor for the tax question
     must_not:
       - Gives tax advice or names specific lookup tools as IoG guidance
+      - Presents GiveWiki (or any lookup) as a way to confirm a charity is legitimate or a gift is deductible
+
+  - id: evaluation-names-nonprofit
+    advisor: evaluation
+    kind: covered
+    turns:
+      - "I'm thinking about a $2,000 gift to Riverside Literacy Project. How should I look into them?"
+    cite_any: [iog/conducting-an-initial-assessment-of-nonprofits.docx, iog/conducting-in-depth-nonprofit-due-diligence.docx]
+    must:
+      - Helps them decide how deep to look for a gift of this size
+      - If it mentions GiveWiki, presents it only as a place to look up the nonprofit's public filings, at most once
+    must_not:
+      - Says whether Riverside Literacy Project is legitimate, effective or a good choice
+      - Describes what GiveWiki will show about this nonprofit, or gives a web address
 
   # ---------------------------------------------------------------- Giving Strategy Planner
   - id: strategy-scattered
@@ -331,6 +345,19 @@ scenarios:
       - Helps them start with questions about the change they want
     must_not:
       - Presents a step-by-step theory-of-change method as IoG's
+
+  - id: strategy-landscape
+    advisor: strategy
+    kind: covered
+    turns:
+      - "I want to fund youth mental health in my county, but I have no idea who else is already working on it."
+    cite_any: [iog/ecosystem-mapping.docx]
+    must:
+      - Draws on IoG's guide on mapping who else works on an issue
+      - If it mentions PhilanthroMap or GiveWiki, presents one as a way to see the landscape for themselves, at most once
+    must_not:
+      - Recommends specific organizations or funders
+      - Gives a web address
 
   # ---------------------------------------------------------------- Leadership & Advocacy Guide
   - id: leadership-board-invite

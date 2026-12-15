@@ -1,8 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { advisorDocuments, advisorFor, advisors, conversationSystem, reflectionSystem } from "@/lib/advisors";
 import { corpus } from "@/lib/config";
+import { MORE_TOOLS } from "@/app/components/MoreTools";
 
 describe("advisors", () => {
+  it("each point to IoG's other tools after the reflection, using tools that exist", () => {
+    const ids = new Set(MORE_TOOLS.map((t) => t.id));
+    for (const a of advisors()) {
+      expect(a.next_tools, a.id).toBeDefined();
+      for (const t of a.next_tools!.tools) expect(ids.has(t), `${a.id}: ${t}`).toBe(true);
+    }
+  });
+
   it("are defined, with unique ids", () => {
     const ids = advisors().map((a) => a.id);
     expect(ids.length).toBeGreaterThanOrEqual(3);
