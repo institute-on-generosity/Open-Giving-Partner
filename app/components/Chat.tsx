@@ -40,7 +40,7 @@ export default function Chat({ advisors, initialAdvisor, reflectionAfter, maxCha
   const [reflecting, setReflecting] = useState(false);
   const [reflectionError, setReflectionError] = useState<string | null>(null);
   const [countdown, setCountdown] = useState<number | null>(null);
-  // Set when Open Philanthropy Advisor chose the advisor from a first message (picked: false = it fell back to the default).
+  // Set when Open Giving Partner chose the advisor from a first message (picked: false = it fell back to the default).
   const [autoPick, setAutoPick] = useState<{ picked: boolean } | null>(null);
   const [routing, setRouting] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
@@ -227,7 +227,7 @@ export default function Chat({ advisors, initialAdvisor, reflectionAfter, maxCha
     setCountdown(null);
   }
 
-  /** From the intro: let Open Philanthropy Advisor pick the advisor for this first message, then send it. */
+  /** From the intro: let Open Giving Partner pick the advisor for this first message, then send it. */
   async function startWithMessage(text: string) {
     if (routing || !text.trim()) return;
     setRouting(true);
@@ -322,7 +322,7 @@ export default function Chat({ advisors, initialAdvisor, reflectionAfter, maxCha
           <div className="picked-note">
             <p>
               {autoPick.picked
-                ? <>OPA picked the <strong>{advisor.name}</strong> for this.</>
+                ? <>Open Giving Partner picked the <strong>{advisor.name}</strong> for this.</>
                 : <>Starting with the <strong>{advisor.name}</strong>.</>}{" "}
               {userTurns <= 1 && "Not the right fit? Ask a different advisor instead:"}
             </p>
@@ -378,7 +378,7 @@ export default function Chat({ advisors, initialAdvisor, reflectionAfter, maxCha
           ),
         )}
         {busy && messages[messages.length - 1]?.role === "user" && (
-          <div className="msg assistant typing" role="status" aria-label="OPA is thinking">
+          <div className="msg assistant typing" role="status" aria-label="Open Giving Partner is thinking">
             <span />
             <span />
             <span />
@@ -468,7 +468,7 @@ function Header({
       <div className="topbar-inner">
         <div className="brand">
           <img className="org" src="/iog-logo-white.svg" alt="Institute on Generosity" width={106} height={30} />
-          <span className="product">Open Philanthropy Advisor · {advisorName ?? "advisors for your giving"}</span>
+          <span className="product">Open Giving Partner · {advisorName ?? "advisors for your giving"}</span>
         </div>
         {onRestart && (
           <button className="ghost" onClick={onRestart}>
@@ -481,7 +481,7 @@ function Header({
 }
 
 const STEPS = [
-  ["Say what\u2019s on your mind", "OPA picks the advisor whose Giving Guides fit best. Or you can choose one, and switch any time."],
+  ["Say what\u2019s on your mind", "Open Giving Partner picks the advisor whose Giving Guides fit best. Or you can choose one, and switch any time."],
   ["Talk it through", "It asks one question at a time. When it uses a Giving Guide, it shows you the words it used, so you can check."],
   ["Keep the result", "At the end, get a short written reflection or plan to keep."],
 ];
@@ -507,11 +507,15 @@ function Intro({
       <Header />
       <section className="hero">
         <div className="hero-inner">
-          <span className="chip">Open Philanthropy Advisor (OPA)</span>
+          <span className="chip">Open Giving Partner</span> <span className="chip chip-beta">Beta</span>
           <h1>Think through your giving with IoG&rsquo;s Giving Guides</h1>
           <p className="lede">
-            Tell us what&rsquo;s on your mind about your giving. OPA matches you with an AI advisor. It uses only the
+            Tell us what&rsquo;s on your mind about your giving. Open Giving Partner matches you with an AI advisor. It uses only the
             Institute on Generosity&rsquo;s Giving Guides, and shows you the passage behind each idea.
+          </p>
+          <p className="beta-note">
+            <strong>Beta:</strong> Open Giving Partner is still in development. Answers can be wrong, and things may
+            change as we improve it.
           </p>
           <form
             className="start-box"
@@ -578,7 +582,7 @@ function Intro({
                 findahelpline.com.
               </li>
               <li>
-                <Link href={kiosk ? "/about?from=kiosk" : "/about"}>About OPA &amp; your privacy</Link>
+                <Link href={kiosk ? "/about?from=kiosk" : "/about"}>About Open Giving Partner &amp; your privacy</Link>
               </li>
             </ul>
           </div>
@@ -608,7 +612,7 @@ function AssistantBubble({ content, sources, streaming }: { content: string; sou
   const cited = streaming ? [] : citedTags(content).flatMap((t) => sources.find((s) => s.tag === t) ?? []);
   return (
     <div className="msg assistant">
-      <span className="visually-hidden">OPA: </span>
+      <span className="visually-hidden">Open Giving Partner: </span>
       <RichText text={content} sources={sources} />
       {cited.length > 0 && (
         <ol className="sources" aria-label="Sources">
@@ -712,7 +716,7 @@ function reflectionAsMarkdown(r: Reflection, advisor: AdvisorSummary): string {
     for (const g of p.guides) lines.push(`  - From IoG's ${g}`);
   }
   lines.push("", "## Questions to keep", "", ...r.questions_to_keep.map((q) => `- ${q}`), "");
-  lines.push(`_Created with Open Philanthropy Advisor's ${advisor.name}, Institute on Generosity, ${new Date(r.createdAt).toLocaleDateString()}._`);
+  lines.push(`_Created with Open Giving Partner's ${advisor.name}, Institute on Generosity, ${new Date(r.createdAt).toLocaleDateString()}._`);
   return lines.join("\n");
 }
 
@@ -843,7 +847,7 @@ function SurveyCard({
   if (status === "sent") {
     return (
       <section className="survey" aria-live="polite">
-        <p className="survey-thanks">Thank you. Your answer helps IoG make OPA better.</p>
+        <p className="survey-thanks">Thank you. Your answer helps IoG make Open Giving Partner better.</p>
       </section>
     );
   }

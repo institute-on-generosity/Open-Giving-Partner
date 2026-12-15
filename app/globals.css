@@ -69,6 +69,8 @@ button:disabled { cursor: default; opacity: 0.45; }
 }
 .hero-inner { max-width: 1120px; margin: 0 auto; padding: 56px 16px 64px; }
 .chip { display: inline-block; background: var(--black); color: var(--blue); padding: 6px 10px; border-radius: 2px; }
+.chip-beta { background: var(--white); color: var(--black); border: 1px solid var(--black); padding: 5px 9px; }
+.beta-note { margin: 16px 0 0; font-size: 14.5px; max-width: 36em; padding: 8px 12px; background: rgba(255, 255, 255, 0.55); border-left: 3px solid var(--black); }
 .hero h1 {
   font: 700 clamp(40px, 7vw, 66px)/1.04 var(--display); letter-spacing: -0.5px;
   margin: 24px 0 28px; max-width: 14ch; text-wrap: pretty;
@@ -245,7 +247,7 @@ a.ghost { text-decoration: none; }
   .reflection .eyebrow, .reflection h3, .reflection .sources .tag { color: var(--dark-blue); }
 }
 
-/* Start by typing: Open Philanthropy Advisor picks the advisor */
+/* Start by typing: Open Giving Partner picks the advisor */
 .start-box { margin: 28px 0 0; max-width: 760px; }
 .start-box label { display: block; font-weight: 700; margin: 0 0 8px; }
 .start-row { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; }

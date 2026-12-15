@@ -6,7 +6,7 @@ import "./globals.css";
 const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Open Philanthropy Advisor · Institute on Generosity",
+  title: "Open Giving Partner · Institute on Generosity",
   description: "Think through your giving with a free AI advisor that uses the Institute on Generosity's Giving Guides.",
 };
 

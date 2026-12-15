@@ -5,8 +5,8 @@ import { MORE_TOOLS } from "../components/MoreTools";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "About & privacy · Open Philanthropy Advisor",
-  description: "What Open Philanthropy Advisor (OPA) is, what it uses, and what happens to what you type.",
+  title: "About & privacy · Open Giving Partner",
+  description: "What Open Giving Partner is, what it uses, and what happens to what you type.",
 };
 
 function guideTitles(): string[] {
@@ -29,7 +29,7 @@ export default async function About({ searchParams }: { searchParams: Promise<{ 
         <div className="topbar-inner">
           <div className="brand">
             <img className="org" src="/iog-logo-white.svg" alt="Institute on Generosity" width={106} height={30} />
-            <span className="product">Open Philanthropy Advisor · a reflection on your giving</span>
+            <span className="product">Open Giving Partner · a reflection on your giving</span>
           </div>
           <Link className="ghost" href={back}>
             Back
@@ -39,16 +39,16 @@ export default async function About({ searchParams }: { searchParams: Promise<{ 
 
       <main className="page">
         <p className="eyebrow">About &amp; privacy</p>
-        <h1>About Open Philanthropy Advisor</h1>
+        <h1>About Open Giving Partner</h1>
         <p>
-          Open Philanthropy Advisor (OPA) is a free tool from the Institute on Generosity (IoG). It helps you think about
+          Open Giving Partner is a free tool from the Institute on Generosity (IoG). It helps you think about
           why you give, what you care about, and what you&rsquo;re unsure about. It asks one question at a time. At the
           end, it can write a short reflection on your giving for you to keep.
         </p>
 
         <h2>What it uses</h2>
         <p>
-          OPA uses only guides published by IoG. When it uses one, it shows you the passage, so you can check it. It
+          Open Giving Partner uses only guides published by IoG. When it uses one, it shows you the passage, so you can check it. It
           doesn&rsquo;t use outside research or statistics.
         </p>
         {titles.length > 0 && (
@@ -65,7 +65,7 @@ export default async function About({ searchParams }: { searchParams: Promise<{ 
 
         <h2>What it is not</h2>
         <p>
-          OPA is not a therapist or counselor. It is not a financial, tax, or legal advisor. It won&rsquo;t tell you
+          Open Giving Partner is not a therapist or counselor. It is not a financial, tax, or legal advisor. It won&rsquo;t tell you
           where or how much to give. If you&rsquo;re in crisis or thinking about harming yourself, please call or text{" "}
           <strong>988</strong> (US), text <strong>HOME</strong> to <strong>741741</strong>, or visit findahelpline.com
           outside the US. In an emergency, call 911 or your local emergency number.
@@ -128,7 +128,7 @@ export default async function About({ searchParams }: { searchParams: Promise<{ 
 
         <p>
           <Link className="btn-dark" href={back}>
-            Back to OPA
+            Back to Open Giving Partner
           </Link>
         </p>
       </main>

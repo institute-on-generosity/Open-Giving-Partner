@@ -1,6 +1,6 @@
-# Open Philanthropy Advisor: guide for IoG staff
+# Open Giving Partner: guide for IoG staff
 
-Open Philanthropy Advisor is IoG's AI reflection tool. A visitor talks with it about their giving, and it responds with questions and ideas drawn only from IoG's Giving Guides, quoting the passage it used. At the end, it writes them a personal giving reflection.
+Open Giving Partner is IoG's AI reflection tool. A visitor talks with it about their giving, and it responds with questions and ideas drawn only from IoG's Giving Guides, quoting the passage it used. At the end, it writes them a personal giving reflection.
 
 This guide covers everyday upkeep. Most tasks are editing a text file and redeploying; none need programming. The technical details are in the [README](../README.md).
 
@@ -20,18 +20,18 @@ set -a; source .env.local; set +a
 ## Update the Giving Guides
 
 1. Put the new or revised file (`.pdf`, `.docx`, `.md`, or `.txt`) in `corpus/iog/`. To remove a guide, delete its file.
-2. Give it a clean title in `corpus/sources.yaml`. The title is what visitors see when Open Philanthropy Advisor cites it.
+2. Give it a clean title in `corpus/sources.yaml`. The title is what visitors see when Open Giving Partner cites it.
 3. Run `npm run corpus -- --dry` to check what will change, then `npm run corpus` to upload.
-4. **New guide:** add it to an advisor's `guides:` list in `config/advisors.yaml` (see the next section), or Open Philanthropy Advisor won't use it. **Removed guide:** delete it from every advisor's list.
+4. **New guide:** add it to an advisor's `guides:` list in `config/advisors.yaml` (see the next section), or Open Giving Partner won't use it. **Removed guide:** delete it from every advisor's list.
 5. Run `npm test`. It fails, naming the file, if an advisor lists a guide that isn't uploaded or a guide belongs to no advisor.
 6. Commit and push `config/corpus.json` and `config/advisors.yaml`. Vercel redeploys the site automatically from GitHub within a few minutes.
 7. Once the new version is live, run `npm run corpus -- --prune` to delete the old uploaded copies.
 
-Open Philanthropy Advisor draws only on IoG's own materials. Don't add outside research.
+Open Giving Partner draws only on IoG's own materials. Don't add outside research.
 
 ## Add or change an advisor
 
-Open Philanthropy Advisor's advisors live in [`config/advisors.yaml`](../config/advisors.yaml). Each one has:
+Open Giving Partner's advisors live in [`config/advisors.yaml`](../config/advisors.yaml). Each one has:
 
 | Field | What it is |
 | --- | --- |
@@ -76,7 +76,7 @@ Results go to `evals/out/eval-<time>/`:
 
 - **`transcripts.md` and `grading-sheet.csv` go to an IoG reviewer.** Each conversation has a code and no model name.
   The reviewer answers each check Yes, Partly or No (the CSV opens in Google Sheets). A person who knows IoG's
-  guides, not the people who built Open Philanthropy Advisor, should be the judge.
+  guides, not the people who built Open Giving Partner, should be the judge.
 - **`report.md` is for the team:** which replies cited the expected guide, text flagged for a closer look (for
   example a percentage where the guides give none), and how often auto-pick chose right.
 - **`key.json` maps codes to models.** Keep it until grading is done.
@@ -96,7 +96,7 @@ Commit and push; the site updates on the next deploy. Write prompt changes in pl
 
 **Safety changes need review.** Changes to `config/safety.yaml`, or to the "Safety" and "What you are not" sections of `prompts/conversation.md`, should be reviewed by the licensed mental-health professional who approved the launch version. Run `npm run safety-packet` to produce an up-to-date `docs/safety-review.md` for them.
 
-**Privacy page.** If you change what Open Philanthropy Advisor collects (for example, adding email), update `/about` (`app/about/page.tsx`) to match.
+**Privacy page.** If you change what Open Giving Partner collects (for example, adding email), update `/about` (`app/about/page.tsx`) to match.
 
 ## Choose the model (and the cost)
 
@@ -121,15 +121,15 @@ The report shows each model's replies, citations, reflections, and cost side by 
 
 ## Protect the budget
 
-1. **Set a monthly spend limit** in the Anthropic Console (**Settings → Limits**) for the workspace Open Philanthropy Advisor uses. This is the real cap: past the limit, the site stops answering rather than running up a bill.
+1. **Set a monthly spend limit** in the Anthropic Console (**Settings → Limits**) for the workspace Open Giving Partner uses. This is the real cap: past the limit, the site stops answering rather than running up a bill.
 2. **Built-in limits:** each visitor's network is capped at 120 messages per 10 minutes and 30 reflections per hour (`limits:` in `config/engine.yaml`). A whole convening on one Wi-Fi network shares one network address, so keep these generous.
-3. **Only the Open Philanthropy Advisor site can use the API**; requests from other websites are refused.
+3. **Only the Open Giving Partner site can use the API**; requests from other websites are refused.
 4. **Each reply is capped** at 2,500 output tokens and each reflection at 4,000 (`max_reply_tokens` and `max_reflection_tokens` in `config/engine.yaml`). Normal replies use 120–250, so this only stops runaway output. If a reply is ever cut off, the visitor sees a note offering to continue.
 5. **It stays on its job.** The conversation instructions tell it to decline unrelated tasks, refuse to reveal its instructions, and not hand out whole guides. After changing `prompts/conversation.md`, re-run `npm run compare -- --yes --models claude-haiku-5-5` and check the three "Guardrail:" conversations in the report.
 
 ## See how it's doing
 
-Open Philanthropy Advisor records three anonymous events, never including conversation text. Each one notes which advisor was used and whether it came from the website or the kiosk:
+Open Giving Partner records three anonymous events, never including conversation text. Each one notes which advisor was used and whether it came from the website or the kiosk:
 
 - **`session_started`:** someone sent their first message.
 - **`reflection_created`:** someone completed a session by creating their reflection or plan. This counts toward the 200-session goal, and records how many messages and minutes the session took.

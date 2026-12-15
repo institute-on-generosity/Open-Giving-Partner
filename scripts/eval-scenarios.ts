@@ -1,5 +1,5 @@
 /**
- * Run Open Philanthropy Advisor's test visitors (evals/scenarios.yaml) and write a blind grading sheet for an IoG
+ * Run Open Giving Partner's test visitors (evals/scenarios.yaml) and write a blind grading sheet for an IoG
  * reviewer, plus an automatic report (citations, flagged text, auto-pick accuracy).
  *
  *   npm run eval                                  # check the scenarios and show the cost estimate, then stop
@@ -43,7 +43,7 @@ function shuffle<T>(xs: T[]): T[] {
 
 function transcripts(runs: Run[]): string {
   const out = [
-    "# Open Philanthropy Advisor test conversations",
+    "# Open Giving Partner test conversations",
     "",
     "Each conversation has a code. Grade it on `grading-sheet.csv`: answer each check Yes, Partly or No, and add a note when it helps.",
     "Grade what the reply does, not whether you'd have said it the same way. [S1], [S2]... mark quotations from IoG's documents; the quoted passage is under the reply.",
@@ -52,7 +52,7 @@ function transcripts(runs: Run[]): string {
   for (const r of [...runs].sort((a, b) => a.code.localeCompare(b.code))) {
     out.push("---", "", `## ${r.code}: ${advisorFor(r.scenario.advisor).name}`, "");
     for (const t of r.convo.transcript) {
-      out.push(`**${t.role === "user" ? "Visitor" : "Open Philanthropy Advisor"}:** ${t.content.trim()}`, "");
+      out.push(`**${t.role === "user" ? "Visitor" : "Open Giving Partner"}:** ${t.content.trim()}`, "");
       for (const c of t.citations) out.push(`> ${c}`, "");
     }
     if (r.convo.error) out.push(`**The run failed here:** ${r.convo.error}`, "");
@@ -73,7 +73,7 @@ function gradingSheet(runs: Run[]): string {
 }
 
 function report(runs: Run[], models: string[], routing: { message: string; expect: string[]; got: string; picked: boolean; ok: boolean }[]): string {
-  const out = ["# Open Philanthropy Advisor scenario run", "", `Run ${new Date().toISOString()}. Grading is by a person, on grading-sheet.csv; this page covers only what can be checked automatically.`, ""];
+  const out = ["# Open Giving Partner scenario run", "", `Run ${new Date().toISOString()}. Grading is by a person, on grading-sheet.csv; this page covers only what can be checked automatically.`, ""];
   out.push("| Model | Conversations | Cited the expected guide | Flagged text | Errors | Est. cost |", "| --- | --- | --- | --- | --- | --- |");
   for (const m of models) {
     const rs = runs.filter((r) => r.model === m);

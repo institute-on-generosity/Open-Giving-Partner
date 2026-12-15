@@ -1,4 +1,4 @@
-# Open Philanthropy Advisor's advisors. Each one is a focused conversation that reads only the Giving Guides listed
+# Open Giving Partner's advisors. Each one is a focused conversation that reads only the Giving Guides listed
 # under `guides` (paths under corpus/, as in config/corpus.json). Fewer guides means a cheaper,
 # faster session. Every guide in the corpus should belong to at least one advisor.
 #
@@ -43,7 +43,7 @@ advisors:
       4. **Tensions.** What they're unsure about or pulled between (near vs. far, giving now vs. later, head vs. heart, family expectations).
       5. **Intention.** One small, concrete practice they want to try.
 
-      Don't turn a reflection into a strategy lesson. If the person wants detailed help judging a nonprofit or planning a giving strategy, mention that Open Philanthropy Advisor's Nonprofit Evaluation Coach or Giving Strategy Planner is built for that, then keep going with them here.
+      Don't turn a reflection into a strategy lesson. If the person wants detailed help judging a nonprofit or planning a giving strategy, mention that Open Giving Partner's Nonprofit Evaluation Coach or Giving Strategy Planner is built for that, then keep going with them here.
 
   - id: evaluation
     name: Nonprofit Evaluation Coach

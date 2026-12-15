@@ -1,10 +1,10 @@
-# Open Philanthropy Advisor: staff training session
+# Open Giving Partner: staff training session
 
-A hands-on session, about 75 minutes, for the IoG staff who will look after Open Philanthropy Advisor. By the end, each person has done every routine task once, on their own laptop, with the fellow watching rather than driving. The [staff guide](staff-guide.md) is the reference for each step.
+A hands-on session, about 75 minutes, for the IoG staff who will look after Open Giving Partner. By the end, each person has done every routine task once, on their own laptop, with the fellow watching rather than driving. The [staff guide](staff-guide.md) is the reference for each step.
 
 ## Before the session
 
-- [ ] Each person has a GitHub account with write access to `institute-on-generosity/Meaning-Engine`.
+- [ ] Each person has a GitHub account with write access to `institute-on-generosity/Open-Giving-Partner`.
 - [ ] Each person has access to IoG's Vercel team and the Anthropic Console.
 - [ ] Each laptop has Node.js 20 or later, and a copy of the repository with `npm install` run.
 - [ ] Each person has the Giving Guides in `corpus/iog/` (from IoG's shared drive) and an `.env.local` with an Anthropic API key.

@@ -1,6 +1,6 @@
 /**
  * Links to IoG's other free tools. Shown in the UI only: never sent to the model, and not part of the
- * corpus (Open Philanthropy Advisor draws only on IoG's own materials).
+ * corpus (Open Giving Partner draws only on IoG's own materials).
  */
 export const MORE_TOOLS = [
   {

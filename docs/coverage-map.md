@@ -1,4 +1,4 @@
-# What Open Philanthropy Advisor's documents cover, and what they don't
+# What Open Giving Partner's documents cover, and what they don't
 
 December 1, 2026. Built by reading all 17 IoG documents in full (13 Giving Guides, one research article
 and three case studies). For each advisor, it lists the questions the documents really answer and the

@@ -1,5 +1,5 @@
 /**
- * Upload IoG's documents so Open Philanthropy Advisor can read them.
+ * Upload IoG's documents so Open Giving Partner can read them.
  *
  *   npm run corpus              # upload new or changed documents, update config/corpus.json
  *   npm run corpus -- --dry     # show what would be uploaded (no API calls)
