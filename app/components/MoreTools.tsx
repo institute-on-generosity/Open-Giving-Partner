@@ -4,12 +4,12 @@
  */
 export const MORE_TOOLS = [
   {
-    name: "PhilWiki",
-    url: "https://nombot.vercel.app/",
+    name: "GiveWiki",
+    url: "https://givewiki.vercel.app/",
     text: "Search US nonprofits and ask questions about them in plain language.",
   },
   {
-    name: "Philanthropy Map",
+    name: "PhilanthroMap",
     url: "https://philanthromap.vercel.app/",
     text: "See where foundation grants go, county by county, across the US.",
   },

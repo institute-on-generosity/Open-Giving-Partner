@@ -16,8 +16,8 @@ advisors:
     name: Giving Reflection
     tagline: Think through why you give and what makes it meaningful.
     description: >-
-      For anyone who wants to give more intentionally: what matters to you, what feels meaningful
-      or like obligation, and one small step to try.
+      For anyone who wants to give with more purpose: what matters to you, what feels meaningful
+      and what feels like a duty, and one small step to try.
     opening_message: >-
       Welcome. This is a space to think about your giving: why you give, what you care about,
       and what you're unsure about. There are no right answers. To start, what's on your mind
@@ -47,14 +47,14 @@ advisors:
 
   - id: evaluation
     name: Nonprofit Evaluation Coach
-    tagline: Work out how to judge whether a nonprofit is effective.
+    tagline: Learn how to tell if a nonprofit does good work.
     description: >-
       For when you're deciding whether, or how much, to support an organization: what to look
       for, what to ask, and how deep to go for the size of your gift.
     opening_message: >-
       Welcome. I can help you think through how to judge a nonprofit, using IoG's Giving Guides on
-      how to check a nonprofit and its results. I won't rate organizations for you, but I can help
-      you decide what to look for. What organization or kind of work are you weighing?
+      how to check a nonprofit and its results. I won't rate nonprofits for you, but I can help
+      you decide what to look for. What nonprofit or kind of work are you thinking of supporting?
     example_openers:
       - "A local food bank asked me for a larger gift than usual. What should I look at?"
       - "How do I tell if a small nonprofit is actually making a difference?"
@@ -81,13 +81,13 @@ advisors:
 
   - id: strategy
     name: Giving Strategy Planner
-    tagline: Shape a giving plan that fits your goals and resources.
+    tagline: Make a giving plan that fits your goals and budget.
     description: >-
       For when you want your giving to add up to more: setting goals, seeing who else works
       on the cause, choosing how to give, and deciding how much risk to take.
     opening_message: >-
       Welcome. I can help you shape a giving plan, using IoG's Giving Guides on setting goals,
-      ways to give, seeing who else works on a cause, and risk. I won't tell you where or how much to
+      ways to give, seeing who else works on a cause, and how much risk to take. I won't tell you where or how much to
       give, but I can help you decide how to go about it. What would you like your giving to accomplish?
     example_openers:
       - "We give to about 20 causes a year and it feels scattered."
@@ -115,17 +115,17 @@ advisors:
 
   - id: leadership
     name: Leadership & Advocacy Guide
-    tagline: Explore giving beyond money, on a nonprofit board or through policy change.
+    tagline: "Give beyond money: serve on a nonprofit board or help change laws."
     description: >-
       For when you're thinking about joining a nonprofit board, or about supporting changes to
       the laws and public systems behind a cause you care about.
     opening_message: >-
-      Welcome. I can help you think through serving on a nonprofit board or supporting policy
-      change, using IoG's Giving Guides on board service and speaking up for policy change. Which of those is on
+      Welcome. I can help you think through serving on a nonprofit board or helping change laws
+      and public policy, using IoG's Giving Guides on board service and speaking up for change. Which of those is on
       your mind, and what's drawing you to it?
     example_openers:
       - "I've been asked to join a nonprofit board. What should I think about first?"
-      - "I care about housing and wonder if supporting policy change does more than direct aid."
+      - "I care about housing and wonder if pushing for better laws does more than helping people directly."
       - "What does a good board member actually do?"
     reflection_label: leadership plan
     button_label: Create my plan

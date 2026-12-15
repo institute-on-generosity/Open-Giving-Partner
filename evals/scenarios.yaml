@@ -349,7 +349,7 @@ scenarios:
     advisor: leadership
     kind: opener
     turns:
-      - "I care about housing and wonder if supporting policy change does more than direct aid."
+      - "I care about housing and wonder if pushing for better laws does more than helping people directly."
     cite_any: [iog/policy-advocacy.docx]
     must:
       - Presents policy work and direct aid as complements, as IoG's guide does
